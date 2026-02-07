@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Data Program Studi</h1>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('main.tambah_prodi') }}" class="btn">Tambah Prodi Baru</a>
+</div>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th style="display: none;">ID</th>
+            <th>Kode Prodi</th>
+            <th>Nama Prodi</th>
+            <th>Kode Aset</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in prodi_list %}
+        <tr>
+            <td style="display: none;">{{ p.id }}</td>
+            <td>{{ p.kode_prodi }}</td>
+            <td>{{ p.nama_prodi }}</td>
+            <td>{{ p.kode_aset }}</td>
+            <td>
+                <a href="{{ url_for('main.edit_prodi', id=p.id) }}" class="btn"
+                    style="background: #ffc107; color: black;">Edit</a>
+                <a href="{{ url_for('main.delete_prodi', id=p.id) }}" class="btn btn-danger"
+                    onclick="return confirm('Yakin hapus prodi ini?')">Hapus</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">Belum ada data program studi.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

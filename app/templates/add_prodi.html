@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Tambah Program Studi</h1>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group" style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label>Kode Prodi</label>
+                <input type="text" name="kode_prodi" placeholder="Contoh: 55201" inputmode="numeric" pattern="\d*"
+                    title="Hanya angka diperbolehkan" required>
+            </div>
+            <div style="flex: 2;">
+                <label>Nama Prodi</label>
+                <input type="text" name="nama_prodi" placeholder="Contoh: Teknik Informatika" required>
+            </div>
+            <div style="flex: 1;">
+                <label>Kode Aset</label>
+                <input type="text" name="kode_aset" placeholder="Contoh: 01" inputmode="numeric" pattern="\d*"
+                    title="Hanya angka diperbolehkan" required>
+            </div>
+        </div>
+        <button type="submit" class="btn">Simpan</button>
+        <a href="{{ url_for('main.prodi') }}" class="btn" style="background: #6c757d;">Batal</a>
+    </form>
+</div>
+{% endblock %}

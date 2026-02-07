@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Cetak Laporan Data Aset</h1>
+<div class="card">
+    <p>Pilih Laporan Lokasi Laboratorium yang ingin dicetak:</p>
+    <ul>
+        {% for loc in locations %}
+        <li style="margin-bottom: 20px; display: flex; align-items: center; gap: 20px;">
+            <span style="min-width: 200px;">{{ loc.nama_lab }}</span>
+            <a href="{{ url_for('main.print_inventory', location_id=loc.id) }}" target="_blank" class="btn">Cetak
+                PDF/Print</a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

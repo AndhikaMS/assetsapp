@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Data Lokasi</h1>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('main.tambah_lokasi') }}" class="btn">Tambah Lokasi Baru</a>
+</div>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th style="display: none;">ID</th>
+            <th>Kode Lab</th>
+            <th>Nama Lab</th>
+            <th>Kode Aset</th>
+            <th>Kapasitas</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for loc in locations %}
+        <tr>
+            <td style="display: none;">{{ loc.id }}</td>
+            <td>{{ loc.kode_lab }}</td>
+            <td>{{ loc.nama_lab }}</td>
+            <td>{{ loc.kode_aset or '-' }}</td>
+            <td>{{ loc.kapasitas }}</td>
+            <td>
+                <a href="{{ url_for('main.edit_location', id=loc.id) }}" class="btn"
+                    style="background: #ffc107; color: black;">Edit</a>
+                <a href="{{ url_for('main.delete_location', id=loc.id) }}" class="btn btn-danger"
+                    onclick="return confirm('Yakin hapus lokasi ini?')">Hapus</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">Belum ada data lokasi.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

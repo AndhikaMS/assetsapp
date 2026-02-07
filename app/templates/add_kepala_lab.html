@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Tambah Kepala Lab. Komputer</h1>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group">
+            <label>NIK</label>
+            <input type="text" name="nik" required>
+        </div>
+        <div class="form-group">
+            <label>Nama</label>
+            <input type="text" name="nama" required>
+        </div>
+        <div class="form-group">
+            <label>Periode</label>
+            <input type="text" name="periode" placeholder="Contoh: 2023 - 2027" required>
+        </div>
+        <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: normal;">
+                <input type="checkbox" name="is_active" id="is_active" style="width: auto; height: 18px; width: 18px;">
+                <span>Sedang Menjabat (Ditampilkan di Tanda Tangan)</span>
+            </label>
+        </div>
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn">Simpan</button>
+            <a href="{{ url_for('main.kepala_lab') }}" class="btn" style="background: #6c757d;">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Edit Aset: {{ asset.nama_aset }}</h1>
+
+<div class="card">
+    <form method="POST">
+        <!-- Kode Lokasi Section -->
+        <fieldset style="border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;">
+            <legend style="font-weight: bold;">Komponen Kode Lokasi (12 Digit)</legend>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div class="form-group" style="flex: 1; min-width: 150px;">
+                    <label>Yayasan (4 Angka)</label>
+                    <input type="text" name="code_yayasan" value="{{ components.yayasan }}" maxlength="4"
+                        inputmode="numeric" pattern="\d{4}" title="Tepat 4 digit angka" required placeholder="0000">
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 100px;">
+                    <label>Rektorat (2 Angka)</label>
+                    <input type="text" name="code_rektorat" value="{{ components.rektorat }}" maxlength="2"
+                        inputmode="numeric" pattern="\d{2}" title="Tepat 2 digit angka" required placeholder="00">
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 100px;">
+                    <label>Fakultas (2 Angka)</label>
+                    <input type="text" name="code_fakultas" value="{{ components.fakultas }}" maxlength="2"
+                        inputmode="numeric" pattern="\d{2}" title="Tepat 2 digit angka" required placeholder="00">
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 150px;">
+                    <label>Prodi</label>
+                    <select name="prodi_id" required id="prodiSelect" onfocus="expandProdi()" onblur="shrinkProdi()"
+                        onchange="shrinkProdi()">
+                        <option value="">Pilih...</option>
+                        {% for p in prodis %}
+                        <option value="{{ p.id }}" data-short="{{ p.kode_aset }}"
+                            data-full="{{ p.kode_aset }} - {{ p.nama_prodi }}" {% if asset.prodi_id==p.id %}selected{%
+                            endif %}>
+                            {{ p.kode_aset }} - {{ p.nama_prodi }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <script>
+                    function expandProdi() {
+                        const select = document.getElementById('prodiSelect');
+                        for (let opt of select.options) {
+                            if (opt.dataset.full) {
+                                opt.text = opt.dataset.full;
+                            }
+                        }
+                    }
+
+                    function shrinkProdi() {
+                        const select = document.getElementById('prodiSelect');
+                        for (let opt of select.options) {
+                            if (opt.dataset.full) {
+                                opt.text = opt.dataset.full;
+                            }
+                        }
+                        const selected = select.options[select.selectedIndex];
+                        if (selected && selected.dataset.short) {
+                            selected.text = selected.dataset.short;
+                        }
+                    }
+                    document.addEventListener('DOMContentLoaded', shrinkProdi);
+                </script>
+                <div class="form-group" style="flex: 1; min-width: 100px;">
+                    <label>Lokasi (2 Angka)</label>
+                    <input type="text" name="code_lokasi" value="{{ components.lokasi }}" maxlength="2"
+                        inputmode="numeric" pattern="\d{2}" title="Tepat 2 digit angka" required placeholder="00">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Kode Barang Section -->
+        <fieldset style="border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;">
+            <legend style="font-weight: bold;">Komponen Kode Barang (15 Digit)</legend>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div class="form-group" style="flex: 1; min-width: 120px;">
+                    <label>Golongan (2 Angka)</label>
+                    <input type="text" name="code_golongan" value="{{ components.golongan }}" maxlength="2"
+                        inputmode="numeric" pattern="\d{2}" title="Tepat 2 digit angka" required placeholder="00">
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 120px;">
+                    <label>Bidang (2 Angka)</label>
+                    <input type="text" name="code_bidang" value="{{ components.bidang }}" maxlength="2"
+                        inputmode="numeric" pattern="\d{2}" title="Tepat 2 digit angka" required placeholder="00">
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 120px;">
+                    <label>Kelompok (2 Angka)</label>
+                    <input type="text" name="code_kelompok" value="{{ components.kelompok }}" maxlength="2"
+                        inputmode="numeric" pattern="\d{2}" title="Tepat 2 digit angka" required placeholder="00">
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 120px;">
+                    <label>Sub-Kel (2 Angka)</label>
+                    <input type="text" name="code_subkel" value="{{ components.subkel }}" maxlength="2"
+                        inputmode="numeric" pattern="\d{2}" title="Tepat 2 digit angka" required placeholder="00">
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 120px;">
+                    <label>Tahun (4 Angka)</label>
+                    <input type="text" name="code_tahun" value="{{ components.tahun }}" maxlength="4" pattern="\d{4}"
+                        inputmode="numeric" title="Tepat 4 digit angka" required placeholder="2025">
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 120px;">
+                    <label>Lokasi</label>
+                    <select name="code_urutan_lok" required id="locSelect" onfocus="expandLocation()"
+                        onblur="shrinkLocation()" onchange="shrinkLocation()">
+                        <option value="">Pilih...</option>
+                        {% for loc in locations %}
+                        {% if loc.kode_aset %}
+                        <option value="{{ loc.kode_aset }}" data-short="{{ loc.kode_aset }}"
+                            data-full="{{ loc.kode_aset }} - {{ loc.nama_lab }}" {% if
+                            components.urutan_lok==loc.kode_aset %}selected{% endif %}>
+                            {{ loc.kode_aset }} - {{ loc.nama_lab }}
+                        </option>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <script>
+                    function expandLocation() {
+                        const select = document.getElementById('locSelect');
+                        for (let opt of select.options) {
+                            if (opt.dataset.full) {
+                                opt.text = opt.dataset.full;
+                            }
+                        }
+                    }
+
+                    function shrinkLocation() {
+                        const select = document.getElementById('locSelect');
+                        for (let opt of select.options) {
+                            if (opt.dataset.full) {
+                                opt.text = opt.dataset.full;
+                            }
+                        }
+                        const selected = select.options[select.selectedIndex];
+                        if (selected && selected.dataset.short) {
+                            selected.text = selected.dataset.short;
+                        }
+                    }
+                    document.addEventListener('DOMContentLoaded', shrinkLocation);
+                </script>
+                <div class="form-group" style="flex: 1; min-width: 120px;">
+                    <label>Nomor Urut (2 Angka)</label>
+                    <input type="text" name="code_nomor_urut" value="{{ components.nomor_urut }}" maxlength="2"
+                        inputmode="numeric" pattern="\d{2}" title="Tepat 2 digit angka" required placeholder="00">
+                </div>
+            </div>
+        </fieldset>
+        <div class="form-group">
+            <label>Nama Aset</label>
+            <input type="text" name="nama_aset" value="{{ asset.nama_aset }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Kategori</label>
+            <select name="kategori_id" required>
+                <option value="">Pilih...</option>
+                {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if cat.id==asset.kategori_id %}selected{% endif %}>{{ cat.nama_kategori
+                    }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Lokasi</label>
+            <select name="lokasi_id" required>
+                <option value="">Pilih...</option>
+                {% for loc in locations %}
+                <option value="{{ loc.id }}" {% if loc.id==asset.lokasi_id %}selected{% endif %}>{{ loc.nama_lab }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Deskripsi</label>
+            <textarea name="deskripsi">{{ asset.deskripsi }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Kondisi</label>
+            <select name="kondisi">
+                <option value="Baik" {% if asset.kondisi=='Baik' %}selected{% endif %}>Baik</option>
+                <option value="Rusak Ringan" {% if asset.kondisi=='Rusak Ringan' %}selected{% endif %}>Rusak Ringan
+                </option>
+                <option value="Rusak Berat" {% if asset.kondisi=='Rusak Berat' %}selected{% endif %}>Rusak Berat
+                </option>
+                <option value="Perlu Perbaikan" {% if asset.kondisi=='Perlu Perbaikan' %}selected{% endif %}>Perlu
+                    Perbaikan</option>
+            </select>
+        </div>
+
+        <!-- Field Tahun Pengadaan removed as it is now part of the code -->
+
+        <button type="submit" class="btn">Update</button>
+        <a href="{{ url_for('main.assets') }}" class="btn" style="background: #6c757d;">Batal</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Tambah Lokasi</h1>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group" style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label>Kode Lab</label>
+                <input type="text" name="kode_lab" placeholder="Contoh: LAB-MM, LAB-BD" required>
+            </div>
+            <div style="flex: 2;">
+                <label>Nama Lab</label>
+                <input type="text" name="nama_lab" placeholder="Contoh: Lab Multimedia, Lab Basis Data" required>
+            </div>
+            <div style="flex: 1;">
+                <label>Kode Aset</label>
+                <input type="text" name="kode_aset" placeholder="Contoh: 1, 01">
+            </div>
+            <div style="flex: 1;">
+                <label>Kapasitas</label>
+                <input type="number" name="kapasitas" placeholder="Contoh: 30" required>
+            </div>
+        </div>
+        <button type="submit" class="btn">Simpan</button>
+        <a href="{{ url_for('main.locations') }}" class="btn" style="background: #6c757d;">Batal</a>
+    </form>
+</div>
+{% endblock %}

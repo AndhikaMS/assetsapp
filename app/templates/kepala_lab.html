@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Data Kepala Lab. Komputer</h1>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('main.tambah_kepala_lab') }}" class="btn">Tambah Kepala Lab</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>NIK</th>
+            <th>Nama</th>
+            <th>Status</th>
+            <th>Periode</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for k in kepala_list %}
+        <tr>
+            <td>{{ k.nik }}</td>
+            <td>{{ k.nama }}</td>
+            <td>
+                {% if k.is_active %}
+                <span
+                    style="background: #28a745; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8em;">Sedang
+                    Menjabat</span>
+                {% else %}
+                <span
+                    style="background: #6c757d; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8em;">Habis
+                    Masa Periode</span>
+                {% endif %}
+            </td>
+            <td>{{ k.periode }}</td>
+            <td>
+                <a href="{{ url_for('main.edit_kepala_lab', id=k.id) }}" class="btn"
+                    style="background: #ffc107; color: black;">Edit</a>
+                <a href="{{ url_for('main.delete_kepala_lab', id=k.id) }}" class="btn btn-danger"
+                    onclick="return confirm('Yakin hapus data ini?')">Hapus</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">Belum ada data kepala laboratorium.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Edit Program Studi</h1>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group">
+            <label>Kode Prodi</label>
+            <input type="text" name="kode_prodi" value="{{ prodi.kode_prodi }}" inputmode="numeric" pattern="\d*"
+                title="Hanya angka diperbolehkan" required>
+        </div>
+        <div class="form-group">
+            <label>Nama Prodi</label>
+            <input type="text" name="nama_prodi" value="{{ prodi.nama_prodi }}" required>
+        </div>
+        <div class="form-group">
+            <label>Kode Aset</label>
+            <input type="text" name="kode_aset" value="{{ prodi.kode_aset }}" inputmode="numeric" pattern="\d*"
+                title="Hanya angka diperbolehkan" required>
+        </div>
+        <button type="submit" class="btn">Update</button>
+        <a href="{{ url_for('main.prodi') }}" class="btn" style="background: #6c757d;">Batal</a>
+    </form>
+</div>
+{% endblock %}

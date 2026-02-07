@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Data Kategori</h1>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('main.tambah_kategori') }}" class="btn">Tambah Kategori Baru</a>
+</div>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th style="display: none;">ID</th>
+            <th>Nama Kategori</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cat in categories %}
+        <tr>
+            <td style="display: none;">{{ cat.id }}</td>
+            <td>{{ cat.nama_kategori }}</td>
+            <td>
+                <a href="{{ url_for('main.edit_category', id=cat.id) }}" class="btn"
+                    style="background: #ffc107; color: black;">Edit</a>
+                <a href="{{ url_for('main.delete_category', id=cat.id) }}" class="btn btn-danger"
+                    onclick="return confirm('Yakin hapus kategori ini?')">Hapus</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="2">Belum ada data kategori.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

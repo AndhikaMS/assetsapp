@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Edit Lokasi</h1>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group">
+            <label>Kode Aset</label>
+            <input type="text" name="kode_aset" value="{{ loc.kode_aset or '' }}">
+        </div>
+        <div class="form-group">
+            <label>Kode Lab</label>
+            <input type="text" name="kode_lab" value="{{ loc.kode_lab }}" required>
+        </div>
+        <div class="form-group">
+            <label>Nama Lab</label>
+            <input type="text" name="nama_lab" value="{{ loc.nama_lab }}" required>
+        </div>
+        <div class="form-group">
+            <label>Kapasitas</label>
+            <input type="number" name="kapasitas" value="{{ loc.kapasitas }}" required>
+        </div>
+        <button type="submit" class="btn">Update</button>
+        <a href="{{ url_for('main.locations') }}" class="btn" style="background: #6c757d;">Batal</a>
+    </form>
+</div>
+{% endblock %}

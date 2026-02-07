@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Tambah Kategori</h1>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group">
+            <label>Nama Kategori</label>
+            <input type="text" name="nama_kategori" placeholder="Contoh: PC, Monitor, Keyboard..." required>
+        </div>
+        <button type="submit" class="btn">Simpan</button>
+        <a href="{{ url_for('main.categories') }}" class="btn" style="background: #6c757d;">Batal</a>
+    </form>
+</div>
+{% endblock %}

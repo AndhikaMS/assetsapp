@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Data Aset</h1>
+
+<div class="card" style="margin-bottom: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <form method="GET" style="display: flex; gap: 10px;">
+            <select name="location">
+                <option value="">-- Semua Lokasi --</option>
+                {% for loc in locations %}
+                <option value="{{ loc.id }}" {% if request.args.get('location')==loc.id|string %}selected{% endif %}>
+                    {{ loc.nama_lab }}
+                </option>
+                {% endfor %}
+            </select>
+            <select name="category">
+                <option value="">-- Semua Kategori --</option>
+                {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if request.args.get('category')==cat.id|string %}selected{% endif %}>
+                    {{ cat.nama_kategori }}
+                </option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn">Filter</button>
+            <a href="{{ url_for('main.assets') }}" class="btn" style="background: #6c757d;">Reset</a>
+        </form>
+
+        <div>
+            <a href="{{ url_for('main.print_all_labels', location=request.args.get('location'), category=request.args.get('category')) }}"
+                target="_blank" class="btn" style="background: #17a2b8; margin-right: 10px;">Cetak Semua Label</a>
+            <a href="{{ url_for('main.create_asset') }}" class="btn">Tambah Aset</a>
+        </div>
+    </div>
+</div>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Kode</th>
+            <th>Nama Aset</th>
+            <th>Kategori</th>
+            <th>Lokasi</th>
+            <th>Kondisi</th>
+            <th>Deskripsi</th>
+            <th>QR</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for asset in assets %}
+        <tr>
+            <td>{{ asset.kode_aset }}</td>
+            <td>{{ asset.nama_aset }}</td>
+            <td>{{ asset.category.nama_kategori }}</td>
+            <td>{{ asset.location.nama_lab }}</td>
+            <td>{{ asset.kondisi }}</td>
+            <td>{{ asset.deskripsi }}</td>
+            <td>
+                {% if asset.qr_code_path %}
+                <img src="{{ url_for('static', filename=asset.qr_code_path) }}" width="50">
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('main.detail_asset', id=asset.id) }}" class="btn"
+                    style="background: #007bff;">Detail</a>
+                <a href="{{ url_for('main.print_label', asset_id=asset.id) }}" target="_blank" class="btn"
+                    style="background: #17a2b8;">Label</a>
+                <a href="{{ url_for('main.edit_asset', id=asset.id) }}" class="btn"
+                    style="background: #ffc107; color: black;">Edit</a>
+                <a href="{{ url_for('main.delete_asset', id=asset.id) }}" class="btn btn-danger"
+                    onclick="return confirm('Yakin hapus aset ini?')">Hapus</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="8">Tidak ada data aset.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

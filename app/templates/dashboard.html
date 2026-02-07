@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+
+<style>
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 5px;
+    }
+
+    .dashboard-header p {
+        color: #666;
+        font-size: 16px;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 5px solid transparent;
+    }
+
+    .stat-content h3 {
+        margin: 0 0 10px 0;
+        color: #888;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    .stat-content .count {
+        font-size: 48px;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1;
+        color: #333;
+    }
+
+    /* Card Variants */
+    .card-total-asset {
+        border-left-color: #3b82f6;
+    }
+
+    .card-total-loc {
+        border-left-color: #8b5cf6;
+    }
+
+    .card-good {
+        border-left-color: #10b981;
+    }
+
+    .card-broken {
+        border-left-color: #ef4444;
+    }
+</style>
+
+<div class="dashboard-header">
+    <h1>Selamat Datang, Admin</h1>
+    <p>Ringkasan status inventaris laboratorium Anda hari ini.</p>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Total Aset -->
+    <div class="stat-card card-total-asset">
+        <div class="stat-content">
+            <h3>Total Aset</h3>
+            <p class="count">{{ total_assets }}</p>
+        </div>
+    </div>
+
+    <!-- Total Lokasi -->
+    <div class="stat-card card-total-loc">
+        <div class="stat-content">
+            <h3>Total Lokasi</h3>
+            <p class="count">{{ total_labs }}</p>
+        </div>
+    </div>
+
+    <!-- Aset Baik -->
+    <div class="stat-card card-good">
+        <div class="stat-content">
+            <h3>Aset Baik</h3>
+            <p class="count">{{ good_assets }}</p>
+        </div>
+    </div>
+
+    <!-- Aset Rusak -->
+    <div class="stat-card card-broken">
+        <div class="stat-content">
+            <h3>Aset Rusak</h3>
+            <p class="count">{{ broken_assets }}</p>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 40px;">
+    <h3 style="margin-bottom: 20px; color: #333; font-size: 20px;">5 aset terbaru yang ditambahkan</h3>
+    <div style="background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #f8f9fa; text-align: left;">
+                    <th style="padding: 15px 20px; font-weight: 600; color: #666; border-bottom: 1px solid #eee;">Kode
+                        Aset</th>
+                    <th style="padding: 15px 20px; font-weight: 600; color: #666; border-bottom: 1px solid #eee;">Nama
+                        Aset</th>
+                    <th style="padding: 15px 20px; font-weight: 600; color: #666; border-bottom: 1px solid #eee;">
+                        Kategori
+                    </th>
+                    <th style="padding: 15px 20px; font-weight: 600; color: #666; border-bottom: 1px solid #eee;">Lokasi
+                    </th>
+                    <th style="padding: 15px 20px; font-weight: 600; color: #666; border-bottom: 1px solid #eee;">
+                        Kondisi
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if recent_assets %}
+                {% for asset in recent_assets %}
+                <tr style="border-bottom: 1px solid #eee; transition: background-color 0.2s;">
+                    <td style="padding: 15px 20px; color: #333; font-weight: 500;">{{ asset.kode_aset }}</td>
+                    <td style="padding: 15px 20px; color: #555;">{{ asset.nama_aset }}</td>
+                    <td style="padding: 15px 20px; color: #555;">{{ asset.category.nama_kategori }}</td>
+                    <td style="padding: 15px 20px; color: #555;">{{ asset.location.nama_lab }}</td>
+                    <td style="padding: 15px 20px;">
+                        <span style="padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; 
+                                    {% if asset.kondisi == 'Baik' %} background-color: #d1fae5; color: #065f46; 
+                                    {% else %} background-color: #fee2e2; color: #991b1b; {% endif %}">
+                            {{ asset.kondisi }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="5" style="padding: 30px; text-align: center; color: #888;">Belum ada data aset.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
